@@ -257,15 +257,6 @@
       display: none;
     }
 
-    .audio-status {
-      max-width: 410px;
-      margin: 12px auto 0;
-      color: var(--deep-rose);
-      font-family: Arial, sans-serif;
-      font-size: 0.82rem;
-      font-style: italic;
-    }
-
     .audio-button {
       display: block;
       margin: 12px auto 0;
@@ -343,8 +334,7 @@
       Hay personas que hacen los días un poquito más bonitos con solo estar.
       Tú eres una de ellas.
     </p>
-    <p class="audio-status" id="letter-audio-status" aria-live="polite"></p>
-    <button class="audio-button" id="audio-button" type="button" aria-controls="letter-audio-status">
+    <button class="audio-button" id="audio-button" type="button">
       ♫ Activar música
     </button>
 
@@ -395,7 +385,6 @@
     const secretMessage = document.querySelector("#secret-message");
     const letterButton = document.querySelector("#letter-button");
     const letterMessage = document.querySelector("#letter-message");
-    const letterAudioStatus = document.querySelector("#letter-audio-status");
     const audioButton = document.querySelector("#audio-button");
     const complimentButton = document.querySelector("#compliment-button");
     const complimentMessage = document.querySelector("#compliment-message");
@@ -487,7 +476,6 @@
 
       const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextConstructor) {
-        letterAudioStatus.textContent = "Este navegador no permite reproducir la melodía.";
         audioButton.disabled = true;
         audioButton.textContent = "Audio no disponible";
         return;
@@ -500,7 +488,6 @@
         }
         if (melodyContext.state === "suspended") {
           if (!userGesture) {
-            letterAudioStatus.textContent = "♫ Toca o pulsa una tecla para activar la música";
             enableMelodyOnFirstInteraction();
             return;
           }
@@ -591,12 +578,12 @@
         playMelodyStep();
         melodyTimer = window.setInterval(playMelodyStep, tickDuration * 1000);
 
-        letterAudioStatus.textContent = "";
         audioButton.disabled = true;
         audioButton.textContent = "♫ Música activada";
       } catch (error) {
         console.error("No se pudo reproducir la melodía de la carta.", error);
-        letterAudioStatus.textContent = "No se pudo reproducir la melodía. Revisa el sonido de tu dispositivo.";
+        audioButton.disabled = false;
+        audioButton.textContent = "Reintentar música";
       } finally {
         melodyStarting = false;
       }
