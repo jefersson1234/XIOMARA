@@ -591,7 +591,7 @@
         playMelodyStep();
         melodyTimer = window.setInterval(playMelodyStep, tickDuration * 1000);
 
-        letterAudioStatus.textContent = "♫ Música galáctica en bucle hasta cerrar la página";
+        letterAudioStatus.textContent = "";
         audioButton.disabled = true;
         audioButton.textContent = "♫ Música activada";
       } catch (error) {
