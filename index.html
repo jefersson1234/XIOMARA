@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7f2">
+  <title>Para Xiomara, una amiga muy especial</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #503c48;
+      --muted: #866f7a;
+      --rose: #d97791;
+      --deep-rose: #b94f70;
+      --paper: #fffdfb;
+      --blush: #fff0f3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 28px 18px;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 12%, #fbd9e3 0, transparent 32%),
+        radial-gradient(ellipse at 92% 88%, #ffe3d4 0, transparent 34%),
+        linear-gradient(135deg, #fff7f4, #fff5f8 55%, #fff9f1);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 620px);
+      margin: 0 auto;
+      padding: clamp(32px, 8vw, 64px);
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0, rgb(255 238 243 / 72%), transparent 38%),
+        linear-gradient(155deg, #fffefd, #fffaf8 68%, #fff8fa);
+      border: 1px solid rgb(217 119 145 / 28%);
+      border-radius: 32px;
+      box-shadow:
+        0 30px 80px rgb(111 66 83 / 15%),
+        0 5px 16px rgb(111 66 83 / 5%);
+      animation: arrive 800ms ease-out both;
+    }
+
+    .card::before,
+    .card::after {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      content: "";
+      pointer-events: none;
+      border: 1px solid rgb(217 119 145 / 16%);
+      border-radius: 50%;
+    }
+
+    .card::before {
+      top: -112px;
+      left: -100px;
+    }
+
+    .card::after {
+      right: -112px;
+      bottom: -120px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 20px;
+      padding: 8px 14px;
+      color: var(--deep-rose);
+      background: var(--blush);
+      border: 1px solid rgb(217 119 145 / 14%);
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .flower {
+      display: grid;
+      width: 82px;
+      height: 82px;
+      place-items: center;
+      margin: 0 auto 20px;
+      background: linear-gradient(145deg, #fff, #ffe9ef);
+      border: 1px solid rgb(217 119 145 / 22%);
+      border-radius: 50%;
+      box-shadow: 0 10px 26px rgb(185 79 112 / 13%), inset 0 1px 0 white;
+      font-size: 3rem;
+      line-height: 1;
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    h1 span {
+      display: inline-block;
+      color: var(--deep-rose);
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 410px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 250px;
+      margin: 30px auto;
+      color: var(--rose);
+    }
+
+    .divider::before,
+    .divider::after {
+      height: 1px;
+      flex: 1;
+      content: "";
+      background: rgb(217 119 145 / 35%);
+    }
+
+    .message {
+      max-width: 420px;
+      margin: 0 auto;
+      color: var(--ink);
+      font-size: 1.12rem;
+      line-height: 1.9;
+    }
+
+    .signature {
+      margin: 24px 0 0;
+      color: var(--deep-rose);
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    .surprises {
+      margin-top: 38px;
+      padding: 26px 14px 22px;
+      background: linear-gradient(145deg, #fff4f6, #fffaf6);
+      border: 1px solid rgb(217 119 145 / 22%);
+      border-radius: 24px;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%);
+    }
+
+    .surprises h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .surprises-intro {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .surprise-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      margin: 0;
+      padding: 14px 23px;
+      color: white;
+      background: linear-gradient(135deg, #d27691, #b94f70);
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 7px 16px rgb(185 79 112 / 22%), inset 0 1px 0 rgb(255 255 255 / 24%);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .surprise-buttons button {
+      min-width: 0;
+      min-height: 44px;
+      padding: 12px 8px;
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: saturate(1.08);
+      box-shadow: 0 10px 22px rgb(185 79 112 / 28%), inset 0 1px 0 rgb(255 255 255 / 24%);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #e8a4b7;
+      outline-offset: 4px;
+    }
+
+    .secret {
+      max-height: 0;
+      margin: 0 auto;
+      overflow: hidden;
+      color: var(--deep-rose);
+      font-size: 1.1rem;
+      font-style: italic;
+      opacity: 0;
+      transition: max-height 500ms ease, margin 500ms ease, opacity 500ms ease;
+    }
+
+    .secret.is-open {
+      max-height: 100px;
+      margin-top: 24px;
+      opacity: 1;
+    }
+
+    .interactive-note {
+      margin: 18px auto 0;
+      padding: 18px;
+      color: var(--ink);
+      background: linear-gradient(145deg, #fff0f4, #fff8f6);
+      border: 1px solid rgb(217 119 145 / 25%);
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgb(111 66 83 / 5%);
+      font-size: 1rem;
+      line-height: 1.8;
+      animation: arrive 400ms ease-out both;
+    }
+
+    .interactive-note[hidden] {
+      display: none;
+    }
+
+    .audio-status {
+      max-width: 410px;
+      margin: 12px auto 0;
+      color: var(--deep-rose);
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    .audio-button {
+      display: block;
+      margin: 12px auto 0;
+      padding: 11px 18px;
+      font-size: 0.86rem;
+    }
+
+    .audio-button:disabled {
+      cursor: default;
+      filter: none;
+      opacity: 0.8;
+      transform: none;
+    }
+
+    .compliment {
+      min-height: 1.8em;
+      margin: 18px 0 0;
+      color: var(--deep-rose);
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .heart-rain {
+      position: fixed;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      inset: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      left: var(--heart-left);
+      color: var(--heart-color);
+      font-size: var(--heart-size);
+      animation: float-up var(--heart-duration) ease-out forwards;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    @keyframes float-up {
+      to {
+        opacity: 0;
+        transform: translate3d(var(--heart-drift), -110vh, 0) rotate(25deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart-rain" id="heart-rain" aria-hidden="true"></div>
+  <main class="card">
+    <p class="eyebrow">Un detalle para Xiomara</p>
+    <div class="flower" aria-hidden="true">🌷</div>
+    <h1>Para <span>Xiomara</span></h1>
+    <p class="intro">
+      Hay personas que hacen los días un poquito más bonitos con solo estar.
+      Tú eres una de ellas.
+    </p>
+    <p class="audio-status" id="letter-audio-status" aria-live="polite"></p>
+    <button class="audio-button" id="audio-button" type="button" aria-controls="letter-audio-status">
+      ♫ Activar música
+    </button>
+
+    <div class="divider" aria-hidden="true">♥</div>
+
+    <p class="message">
+      Tienes una manera especial de alegrar los días y hacer que quienes te
+      rodean se sientan queridos. Espero que nunca te falten motivos para
+      sonreír ni sueños bonitos por cumplir.
+    </p>
+    <p class="signature">Con mucho cariño ♥</p>
+
+    <section class="surprises" aria-labelledby="surprises-title">
+      <h2 id="surprises-title">Unas sorpresitas para ti</h2>
+      <p class="surprises-intro">Elige un botón y descubre algo bonito ✨</p>
+      <div class="surprise-buttons">
+        <button id="surprise-button" type="button" aria-expanded="false" aria-controls="secret-message">
+          💌 Mensajito
+        </button>
+        <button id="letter-button" type="button" aria-expanded="false" aria-controls="letter-message">
+          💗 Abrir cartita
+        </button>
+        <button id="compliment-button" type="button" aria-controls="compliment-message">
+          🌟 Un cumplido
+        </button>
+        <button id="hearts-button" type="button">
+          💕 Lluvia de amor
+        </button>
+      </div>
+      <p class="secret" id="secret-message" aria-live="polite">
+        ¡Eres una persona increíble! Nunca cambies ✨
+      </p>
+      <div class="interactive-note" id="letter-message" hidden>
+        Querida Xiomara: gracias por cada risa, cada charla y cada momento
+        compartido. Espero que la vida te regrese multiplicado todo lo bonito
+        que tú das. Nunca olvides que mereces todo lo lindo y que siempre
+        podrás contar conmigo. ¡Qué suerte tengo de contar con tu amistad! ✨
+      </div>
+      <p class="compliment" id="compliment-message" aria-live="polite"></p>
+      <p class="secret" id="hearts-message" aria-live="polite">
+        ¡Que hoy te sobren motivos para sonreír! 💖
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const surpriseButton = document.querySelector("#surprise-button");
+    const secretMessage = document.querySelector("#secret-message");
+    const letterButton = document.querySelector("#letter-button");
+    const letterMessage = document.querySelector("#letter-message");
+    const letterAudioStatus = document.querySelector("#letter-audio-status");
+    const audioButton = document.querySelector("#audio-button");
+    const complimentButton = document.querySelector("#compliment-button");
+    const complimentMessage = document.querySelector("#compliment-message");
+    const heartsButton = document.querySelector("#hearts-button");
+    const heartsMessage = document.querySelector("#hearts-message");
+    const heartRain = document.querySelector("#heart-rain");
+    const compliments = [
+      "Tu forma de ser hace más bonito cualquier lugar 🌷",
+      "Tienes una luz única; nunca dejes de compartirla ✨",
+      "Tu amistad es uno de esos regalos que se cuidan siempre 🎁",
+      "Eres más fuerte, valiosa y querida de lo que imaginas 💖",
+      "El mundo es un poquito mejor porque tú estás en él 🌈"
+    ];
+    let lastCompliment = -1;
+    let melodyContext;
+    let melodyEcho;
+    let melodyTimer;
+    let melodyStep = 0;
+    let melodyStarting = false;
+    let interactionListenersInstalled = false;
+    const activeMelodyOscillators = [];
+
+    surpriseButton.addEventListener("click", () => {
+      const isOpen = surpriseButton.getAttribute("aria-expanded") === "true";
+      surpriseButton.setAttribute("aria-expanded", String(!isOpen));
+      secretMessage.classList.toggle("is-open", !isOpen);
+      surpriseButton.textContent = isOpen ? "💌 Mensajito" : "💌 Cerrar";
+    });
+
+    letterButton.addEventListener("click", () => {
+      const isOpen = letterButton.getAttribute("aria-expanded") === "true";
+      letterButton.setAttribute("aria-expanded", String(!isOpen));
+      letterMessage.hidden = isOpen;
+      letterButton.textContent = isOpen ? "💗 Abrir cartita" : "💗 Cerrar cartita";
+      if (!isOpen) {
+        playLetterMelody(true);
+      }
+    });
+
+    audioButton.addEventListener("click", () => {
+      playLetterMelody(true);
+    });
+
+    complimentButton.addEventListener("click", () => {
+      let nextCompliment = Math.floor(Math.random() * compliments.length);
+      if (compliments.length > 1 && nextCompliment === lastCompliment) {
+        nextCompliment = (nextCompliment + 1) % compliments.length;
+      }
+      lastCompliment = nextCompliment;
+      complimentMessage.textContent = compliments[nextCompliment];
+    });
+
+    heartsButton.addEventListener("click", () => {
+      heartsMessage.classList.add("is-open");
+      for (let index = 0; index < 18; index += 1) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = ["♥", "♡", "💕"][index % 3];
+        heart.style.setProperty("--heart-left", `${Math.random() * 100}%`);
+        heart.style.setProperty("--heart-size", `${18 + Math.random() * 22}px`);
+        heart.style.setProperty("--heart-duration", `${2.4 + Math.random() * 1.8}s`);
+        heart.style.setProperty("--heart-drift", `${Math.random() * 100 - 50}px`);
+        heart.style.setProperty("--heart-color", ["#d97791", "#ec9cae", "#c25d7d"][index % 3]);
+        heart.addEventListener("animationend", () => heart.remove(), { once: true });
+        heartRain.append(heart);
+      }
+    });
+
+    function enableMelodyOnFirstInteraction() {
+      if (interactionListenersInstalled) {
+        return;
+      }
+
+      interactionListenersInstalled = true;
+      const startOnInteraction = () => {
+        document.removeEventListener("click", startOnInteraction);
+        document.removeEventListener("keydown", startOnInteraction);
+        interactionListenersInstalled = false;
+        playLetterMelody(true);
+      };
+      document.addEventListener("click", startOnInteraction);
+      document.addEventListener("keydown", startOnInteraction);
+    }
+
+    async function playLetterMelody(userGesture) {
+      if (melodyTimer || melodyStarting) {
+        return;
+      }
+
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        letterAudioStatus.textContent = "Este navegador no permite reproducir la melodía.";
+        audioButton.disabled = true;
+        audioButton.textContent = "Audio no disponible";
+        return;
+      }
+
+      melodyStarting = true;
+      try {
+        if (!melodyContext || melodyContext.state === "closed") {
+          melodyContext = new AudioContextConstructor();
+        }
+        if (melodyContext.state === "suspended") {
+          if (!userGesture) {
+            letterAudioStatus.textContent = "♫ Toca o pulsa una tecla para activar la música";
+            enableMelodyOnFirstInteraction();
+            return;
+          }
+          await melodyContext.resume();
+        }
+
+        const beatDuration = 0.78;
+        const tickDuration = beatDuration / 2;
+        const melody = [
+          784, null, 1174.66, null, 1046.5, null, 987.77, null,
+          659.25, null, 784, null, 987.77, null, 1174.66, null,
+          880, null, 1318.51, null, 1174.66, null, 987.77, null,
+          1046.5, null, 880, null, 784, null, 659.25, null
+        ];
+        const chords = [
+          [130.81, 164.81, 196, 293.66],
+          [110, 130.81, 164.81, 196],
+          [87.31, 110, 130.81, 164.81],
+          [98, 146.83, 196, 220]
+        ];
+
+        if (!melodyEcho) {
+          melodyEcho = melodyContext.createDelay(1.2);
+          const feedback = melodyContext.createGain();
+          const echoVolume = melodyContext.createGain();
+          melodyEcho.delayTime.setValueAtTime(0.42, melodyContext.currentTime);
+          feedback.gain.setValueAtTime(0.2, melodyContext.currentTime);
+          echoVolume.gain.setValueAtTime(0.24, melodyContext.currentTime);
+          melodyEcho.connect(feedback);
+          feedback.connect(melodyEcho);
+          melodyEcho.connect(echoVolume);
+          echoVolume.connect(melodyContext.destination);
+        }
+
+        function playTone(frequency, start, duration, volume, type) {
+          const oscillator = melodyContext.createOscillator();
+          const envelope = melodyContext.createGain();
+          const attack = Math.min(duration > 1 ? 0.28 : 0.08, duration * 0.3);
+          const release = Math.min(duration > 1 ? 0.45 : 0.12, duration * 0.3);
+          oscillator.type = type;
+          oscillator.frequency.setValueAtTime(frequency, start);
+          envelope.gain.setValueAtTime(0.0001, start);
+          envelope.gain.exponentialRampToValueAtTime(volume, start + attack);
+          envelope.gain.setValueAtTime(volume, start + duration - release);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(envelope);
+          envelope.connect(melodyContext.destination);
+          envelope.connect(melodyEcho);
+          oscillator.addEventListener("ended", () => {
+            oscillator.disconnect();
+            envelope.disconnect();
+            const index = activeMelodyOscillators.indexOf(oscillator);
+            if (index !== -1) {
+              activeMelodyOscillators.splice(index, 1);
+            }
+          }, { once: true });
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.01);
+          activeMelodyOscillators.push(oscillator);
+        }
+
+        function playMelodyStep() {
+          const start = melodyContext.currentTime + 0.04;
+          const noteIndex = melodyStep % melody.length;
+          const stepInBar = noteIndex % 8;
+          const chordIndex = Math.floor(noteIndex / 8) % chords.length;
+          const chord = chords[chordIndex];
+
+          if (stepInBar === 0) {
+            chord.forEach((frequency) => {
+              playTone(frequency, start, beatDuration * 4, 0.012, "sine");
+            });
+          }
+
+          if (stepInBar === 2 || stepInBar === 6) {
+            playTone(chord[2] * 4, start, beatDuration * 0.42, 0.024, "sine");
+          }
+
+          const frequency = melody[noteIndex];
+          if (frequency) {
+            playTone(frequency, start, beatDuration * 0.9, 0.07, "sine");
+            playTone(frequency * 2, start, beatDuration * 0.66, 0.018, "sine");
+          }
+
+          melodyStep = (noteIndex + 1) % melody.length;
+        }
+
+        playMelodyStep();
+        melodyTimer = window.setInterval(playMelodyStep, tickDuration * 1000);
+
+        letterAudioStatus.textContent = "♫ Música galáctica en bucle hasta cerrar la página";
+        audioButton.disabled = true;
+        audioButton.textContent = "♫ Música activada";
+      } catch (error) {
+        console.error("No se pudo reproducir la melodía de la carta.", error);
+        letterAudioStatus.textContent = "No se pudo reproducir la melodía. Revisa el sonido de tu dispositivo.";
+      } finally {
+        melodyStarting = false;
+      }
+    }
+
+    window.addEventListener("pagehide", () => {
+      window.clearInterval(melodyTimer);
+      activeMelodyOscillators.forEach((oscillator) => oscillator.stop());
+      activeMelodyOscillators.length = 0;
+      if (melodyContext && melodyContext.state !== "closed") {
+        melodyContext.close().catch((error) => {
+          console.error("No se pudo detener la melodía al cerrar la página.", error);
+        });
+      }
+    }, { once: true });
+
+    playLetterMelody(false);
+  </script>
+</body>
+</html>
